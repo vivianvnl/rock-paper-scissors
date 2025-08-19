@@ -19,3 +19,6 @@ Prior to this project and the JS lessons in The Odin Project's foundational cour
 This was a fun one too, since it's a (very basic) game. Considering my lack of experience making games, this helped me work on a lot of problem-solving skills and producing choice-based outcomes.
 
 Overall, took me about 4 hours to complete, so I'm pretty proud of myself!
+
+
+UPDATE (08/19/25): Added a bit of a UI which was surprisingly challenging to figure out, but it definitely helped me problem-solve!

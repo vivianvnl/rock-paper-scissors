@@ -3,72 +3,70 @@ function playGame(playRound) {
 let humanScore = 0
 let computerScore = 0
 
-confirm("Ready to start???")
+playerSelection = ""
 
-    function playRound(humanChoice,computerChoice) {
-        
-        function getHumanChoice() {
-            choice = prompt("Rock, Paper, or Scissors??")
-            return choice
-            }
-        humanChoice = getHumanChoice()
-        humanChoice = humanChoice.toLowerCase();
-        console.log(humanChoice)
+//confirm("Ready to start???")
+btns = document.querySelectorAll("button")
+    btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            playRound(btn.id);
+            checkRound();
+        });
+    });
+
+function checkRound () {
+    if (humanScore == 5 || computerScore == 5){
+        if (humanScore > computerScore) {
+            alert("Congrats!! You win!!!\n\nFinal Score: " + humanScore + " - " + computerScore);
+        } else {
+            alert("Awwwh...You lose!!\n\nFinal Score: " + humanScore + " - " + computerScore);
+        }
+    }
+}
+    
+    function playRound(playerSelection) {
 
         function getComputerChoice() {
-            let num = Math.floor(Math.random() * 100)
-            if (num <=33) {
-                return "rock";
-            }
-            else if (num <=67) {
-                return "paper";
-            }
-            else if (num >=68) {
-                return "scissors";
-            }
-            }
-        computerChoice = getComputerChoice()
+        let num = Math.floor(Math.random() * 100)
+        if (num <=33) {
+            return "rock";
+        }
+        else if (num <=67) {
+            return "paper";
+        }
+        else if (num >=68) {
+            return "scissors";
+        }
+        }
+        let computerChoice = getComputerChoice()
         console.log(computerChoice)
 
-        if (humanChoice === computerChoice) {
-            console.log("You tied!")
-            confirm("Computer said: " + computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1) + "!\n\n" + "You tied!\n" + humanScore + " - " + computerScore);
+        const content = document.querySelector(".content");
+        const div = document.createElement("div");
+        div.style.cssText = "box-sizing: border-box; font-size: 16px; white-space: pre; color: blue; border: 2px solid blue; width: 200px; padding: 12px; margin: 10px 0px; text-align: center;";
+        content.appendChild(div);
+
+        if (playerSelection === computerChoice) {
+            div.textContent = "Computer said: " + computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1) + "!\n\n" + "You tied!\n" + humanScore + " - " + computerScore;
+            console.log(humanScore)
+            console.log(computerScore)
         }
 
-        else if (((humanChoice === "rock") && (computerChoice === "scissors")) || ((humanChoice === "scissors") && (computerChoice === "paper")) || ((humanChoice === "paper") && (computerChoice === "rock"))) {
-            console.log("You win! " + humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1) + " beats " + computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1) + "!!")
+        else if (((playerSelection === "rock") && (computerChoice === "scissors")) || ((playerSelection === "scissors") && (computerChoice === "paper")) || ((playerSelection === "paper") && (computerChoice === "rock"))) {
             humanScore = ++humanScore
-            confirm("Computer said: " + computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1) + "!\n\n" + "You win this round!\n" + humanScore + " - " + computerScore);
+            div.textContent = "Computer said: " + computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1) + "!\n\n" + "You win this round!\n" + humanScore + " - " + computerScore;
+            console.log(humanScore)
+            console.log(computerScore)
         }
 
-        else if (((humanChoice === "rock") && (computerChoice === "paper")) || ((humanChoice === "scissors") && (computerChoice === "rock")) || ((humanChoice === "paper") && (computerChoice === "scissors"))) {
-            console.log("You lose! " + computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1) + " beats " + humanChoice.charAt(0).toUpperCase() + humanChoice.slice(1) + "!!")
+        else if (((playerSelection === "rock") && (computerChoice === "paper")) || ((playerSelection === "scissors") && (computerChoice === "rock")) || ((playerSelection === "paper") && (computerChoice === "scissors"))) {
             computerScore = ++computerScore
-            confirm("Computer said: " + computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1) + "!\n\n" + "You lose this round!\n" + humanScore + " - " + computerScore);
+            div.textContent = "Computer said: " + computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1) + "!\n\n" + "You lose this round!\n" + humanScore + " - " + computerScore;
+            console.log(humanScore)
+            console.log(computerScore)
         }
 
     }
-
-for (let i = 1; i <= 5; i++) {
-    playRound()
-    console.log(humanScore)
-    console.log(computerScore)
-}
-
-if (humanScore === computerScore) {
-    console.log("You tied!!! " + humanScore + " - " + computerScore)
-    alert("Get your revenge next time!\n\nFinal Score: " + humanScore + " - " + computerScore);
-}
-
-if (humanScore > computerScore) {
-    console.log("You win!!! " + humanScore + " - " + computerScore)
-    alert("Congrats!! You win!!!\n\nFinal Score: " + humanScore + " - " + computerScore);
-}
-
-if (computerScore > humanScore) {
-    console.log("You lose!!! " + humanScore + " - " + computerScore)
-    alert("Awwwh...You lose!!\n\nFinal Score: " + humanScore + " - " + computerScore);
-}
 
 }
 
